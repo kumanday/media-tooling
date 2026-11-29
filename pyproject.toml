@@ -56,6 +56,10 @@ media-generated = "media_tooling.generated_media:main"
 media-cloud-render = "media_tooling.cloud_render:main"
 media-teleprompter = "media_tooling.teleprompter:main"
 media-raea-timing = "media_tooling.raea_timing:main"
+media-render = "media_tooling.render:main"
+media-captions = "media_tooling.captions:main"
+media-run-profile = "media_tooling.run_profile:main"
+media-hyperframes-scripts = "media_tooling.hyperframes_scripts:main"
 
 [tool.ruff]
 target-version = "py312"

@@ -103,9 +103,25 @@ group source cues into larger translation windows, then re-segment the translate
 - `media-generated`
   Reviewed generation requests to TTV providers, verified imports, immutable take selections and reproducible EDL
   renders (see [generated-media.md](generated-media.md)).
+- `media-render`
+  Renders a motion-graphics project with the engine it is written for: `index.html` on HyperFrames (this machine,
+  or Cloud Run with `--backend hyperframes-cloud`), `edit.tsx` on raea. `--at` takes stills at given seconds, and
+  every render writes a record of its backend, frames and wall-clock time (see [RENDER.md](RENDER.md)).
 - `media-cloud-render`
   Renders a HyperFrames project on Google Cloud Run in parallel chunks, billed to the GCP project its render
   profile names, so client and personal work stay apart (see [CLOUD-RENDER.md](CLOUD-RENDER.md)).
+- `media-captions`
+  Groups narration word timings into captions on the film's clock and writes `caption_groups.json`, SRT or WebVTT,
+  or the `captions` of a raea `scenes.json`. Words come from a `media-tts-frames` `audio_meta.json` or a film-clock
+  `words.json`; frame starts come from a storyboard's durations, a `scenes.json`, or the clips laid end to end. It
+  produces the same groups as HyperFrames' caption builder and refuses a voiced frame that has no start time.
+- `media-hyperframes-scripts`
+  Finds and runs the HyperFrames process scripts kept in this toolkit: duration sync, the captions track, index
+  assembly, transition injection, and motion, contrast and music-bed audits
+  (see [HYPERFRAMES-SCRIPTS.md](HYPERFRAMES-SCRIPTS.md)).
+- `media-run-profile`
+  Reads the records a video run leaves behind (worker logs, render records, agent run results, session
+  transcripts) and reports where its tokens, time and money went (see [RUN-PROFILE.md](RUN-PROFILE.md)).
 - `media-raea-timing` (pilot)
   Converts `media-tts-frames` `audio_meta.json` or a narration `timing.json` into the words, scene windows and
   voice placements a raea composition reads (see [RAEA.md](RAEA.md)).

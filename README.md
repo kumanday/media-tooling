@@ -66,8 +66,12 @@ an agent can follow it: give your agent its URL. More prompts are in [docs/WORKF
 | | `media-teleprompter` | Teleprompter page timed to a reference take |
 | | `media-video-music` | Optional music and sound effects mixed under the voice |
 | Motion and generated media | `media-generated` | Reviewed requests, imports and take selection for generated footage |
+| | `media-render` | Renders a HyperFrames or raea project, locally or on Cloud Run, and records the render |
 | | `media-cloud-render` | Renders a HyperFrames project on Google Cloud Run |
+| | `media-captions` | Caption groups, SRT and WebVTT from narration word timings |
+| | `media-hyperframes-scripts` | HyperFrames process scripts: duration sync, captions, index assembly, transitions |
 | | `media-raea-timing` | Narration timing for raea compositions (pilot) |
+| | `media-run-profile` | Where a video run's tokens, time and money went |
 
 Flags, backends and behavior for each command: [docs/COMMANDS.md](docs/COMMANDS.md). Optional engines installed
 separately: [HyperFrames](docs/HYPERFRAMES.md) and [raea](docs/RAEA.md) (pilot) for motion graphics.
@@ -92,6 +96,9 @@ works: [docs/SKILLS.md](docs/SKILLS.md).
 | [hard-rules.md](docs/hard-rules.md) | The production rules the renderers enforce |
 | [HYPERFRAMES.md](docs/HYPERFRAMES.md) | HTML-rendered motion graphics and overlays |
 | [RAEA.md](docs/RAEA.md) | Pilot: raea as a faster motion-graphics backend |
+| [RENDER.md](docs/RENDER.md) | One render command for HyperFrames, Cloud Run and raea |
+| [HYPERFRAMES-SCRIPTS.md](docs/HYPERFRAMES-SCRIPTS.md) | The HyperFrames process scripts this toolkit keeps |
+| [RUN-PROFILE.md](docs/RUN-PROFILE.md) | Profiling a run's tokens, time and cost |
 | [generated-media.md](docs/generated-media.md) | Generated footage through TTV providers |
 | [CLOUD-RENDER.md](docs/CLOUD-RENDER.md) | HyperFrames renders on Google Cloud Run |
 | [LOCAL-CONFIG.md](docs/LOCAL-CONFIG.md) | Private rules, skills and render profiles |
