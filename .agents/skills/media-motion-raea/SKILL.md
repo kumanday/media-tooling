@@ -51,9 +51,10 @@ writes the film's words, each scene's words, and `scenes.json` (scene windows in
 times, voice placements, captions when the input has them). It also copies the voice files into `media/voice/`.
 Re-run it whenever the narration changes. Cues follow words, so nothing has to be retimed by hand.
 
-The starter groups captions from the words itself. To use the same groups a HyperFrames captions track would
-show, or to get an `.srt`, run `media-captions --words words.json --scenes scenes.json --into-scenes scenes.json`
-(add `--srt captions.srt`).
+The starter groups captions from the words itself (up to three words). To show the same groups a HyperFrames
+captions track would, run `media-captions --words words.json --scenes scenes.json --into-scenes scenes.json` (add
+`--srt captions.srt` for a subtitle file): the starter's `Captions` uses the `captions` in `scenes.json` when they are
+there. `media-raea-timing` rewrites `scenes.json`, so run `media-captions` again after it.
 
 ## Authoring rules the pilot learned
 

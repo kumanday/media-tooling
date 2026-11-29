@@ -25,8 +25,9 @@ A project with both entry files needs `--backend`. `--backend raea` on an `index
 HyperFrames page with raea: quick for stills, about three times slower than HyperFrames for a whole film, and its
 captions lose their word-by-word highlight.
 
-The cloud backend costs money, so `media-render` never chooses it for you. It renders MP4 videos only; take stills
-and alpha renders locally.
+The cloud backend costs money, so `media-render` never chooses it for you. It renders the whole project as an MP4:
+stills, alpha renders and `--composition` are refused there rather than billed for something else, so do those
+locally.
 
 ## Options that mean the same everywhere
 

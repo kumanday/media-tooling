@@ -105,6 +105,15 @@ class PlanTests(unittest.TestCase):
         with self.assertRaises(render.RenderError):
             self.plan(str(p), "--backend", "hyperframes-cloud", "--at", "1")
 
+    def test_cloud_refuses_a_single_composition(self) -> None:
+        p = project(self.tmp, "index.html")
+        with self.assertRaises(render.RenderError) as cm:
+            self.plan(str(p), "--backend", "hyperframes-cloud", "--composition", "compositions/intro.html")
+        self.assertIn("whole project", str(cm.exception))
+        with mock.patch.object(render.cloud_render, "cmd_render") as cloud:
+            self.assertEqual(render.main([str(p), "--backend", "hyperframes-cloud", "--composition", "x.html"]), 2)
+        cloud.assert_not_called()
+
 
 class RunTests(unittest.TestCase):
     def setUp(self) -> None:

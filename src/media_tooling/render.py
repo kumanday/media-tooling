@@ -156,6 +156,10 @@ def build_plan(args: argparse.Namespace) -> Plan:
     stills = [float(x) for x in args.at.split(",")] if args.at else []
     if backend == "hyperframes-cloud" and (stills or args.alpha):
         raise RenderError("the cloud backend renders MP4 videos only; take stills and alpha renders locally")
+    if backend == "hyperframes-cloud" and args.composition:
+        # the cloud stack always renders the project's index.html: passing this on would bill for the whole film
+        raise RenderError("the cloud backend renders the whole project; render one composition locally "
+                          "(drop --backend hyperframes-cloud), or drop --composition")
     out = Path(args.out).resolve() if args.out else default_out(project, backend, bool(stills), args.alpha)
     quality = QUALITY_MAP[backend][args.quality]
     plan = Plan(backend, project, entry, out, quality, stills)

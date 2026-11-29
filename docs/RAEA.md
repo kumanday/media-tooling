@@ -49,7 +49,8 @@ version becomes Apache-2.0 two years after release.
 
 It copies voice files into the project's `media/voice/`, since raea serves nothing outside `media/`. The skill
 ships a starter composition (`.agents/skills/media-motion-raea/assets/starter/edit.tsx`) already wired to these
-files: per-scene compositions, captions grouped from the words, vendored fonts, and cue helpers.
+files: per-scene compositions, captions (the groups `media-captions --into-scenes` wrote into `scenes.json` when
+present, otherwise grouped from the words), vendored fonts, and cue helpers.
 
 [`media-render`](RENDER.md) is the same command for both engines. It follows the project's entry file
 (`index.html` → HyperFrames, `edit.tsx` → raea) and writes a record of each render that `media-run-profile` reads.
