@@ -117,6 +117,13 @@ skill's `references/captions.md`.
   time (`--concurrency`, or `ELEVENLABS_CONCURRENCY`); lower it if your plan
   allows fewer concurrent requests. Spot-check pronunciation by
   transcribing a clip with `media-subtitle --backend elevenlabs`.
+- **Clip ends:** every clip's end is checked. A take that ends, after its room
+  tone, in a short burst (a breath, a click or the start of the next line, which
+  the voice produces from `next_text`) gets the burst faded out in place, so its
+  length and word timings stay valid; cached clips are checked too. A take that
+  ends mid-sound is voiced again up to `--end-retries` times (default 2) and
+  reported if it still does: re-voice it with `--only N --force`. The cache
+  records `takes` and `end` per frame. `--no-end-check` keeps clips as returned.
 - **Built frames:** if frames were already built against an older take,
   re-time them instead of rebuilding them:
   `media-motion-graphics/scripts/retime_frames.py --old-audio-meta old.json
