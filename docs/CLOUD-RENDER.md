@@ -8,6 +8,15 @@ Narration (`media-tts-frames`), music (`media-video-music`) and generated shots 
 calls and run the same anywhere; only the HyperFrames render moves to the cloud. Browser captures that need a GPU
 (WebGL maps) stay local.
 
+## When the cloud pays
+
+The cloud is not faster than a recent laptop for one film. Over ten five-minute films (about 10,000 frames each at
+1920×1080), the stack at 16 parallel chunks delivered about 41 frames per second from upload to download, for about
+$0.20 a film; a local draft-quality render on an Apple M3 Max ran at about 50. Use the cloud when the machine should
+stay free, when several films render at once, or when the run has no local machine to render on. For a single film
+on a capable machine, `media-render <slot>` renders it locally. `media-render <slot> --backend hyperframes-cloud`
+runs the cloud render described here and records its cost with the other renders.
+
 ## Prerequisites
 
 - the Google Cloud CLI (`gcloud`) and Node.js (the Cloud Run adapter SDK runs in Node)

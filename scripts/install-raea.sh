@@ -5,11 +5,11 @@
 # skills out of ~/.claude/skills: the media-motion-raea skill points agents at the copy the release ships in
 # ~/.raea/share/raea/skills instead, so installing raea doesn't change what agents load in other sessions.
 #
-#   RAEA_VERSION=0.1.0-canary.3 ./scripts/install-raea.sh   # another release
+#   RAEA_VERSION=0.1.13 ./scripts/install-raea.sh           # another release
 #   RAEA_SKILLS=1 ./scripts/install-raea.sh                  # also copy raea's skills into ~/.claude/skills
 set -euo pipefail
 
-version="${RAEA_VERSION:-0.1.0-canary.2}"
+version="${RAEA_VERSION:-0.1.12}"
 
 case "$(uname -s)/$(uname -m)" in
   Darwin/arm64 | Linux/x86_64) ;;

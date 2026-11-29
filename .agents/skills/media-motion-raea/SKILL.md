@@ -1,6 +1,6 @@
 ---
 name: media-motion-raea
-description: Pilot backend for media-motion-graphics that writes narrated explainers and standalone motion graphics as raea React/TypeScript compositions rendered on the GPU, instead of HyperFrames HTML. Use only when the user asks for raea, or for the raea pilot, on a standalone video (not an alpha overlay).
+description: Pilot backend for media-motion-graphics that writes narrated explainers, standalone motion graphics and alpha overlays as raea React/TypeScript compositions rendered on the GPU, instead of HyperFrames HTML. Use only when the user asks for raea, or for the raea pilot.
 ---
 
 # Motion graphics on raea (pilot)
@@ -11,9 +11,8 @@ applies: review mode, references and brand, directions and the storyboard sheet,
 narration through `media-tts`, delivery under `$PROJECT_DIR/renders/`. Read that skill first, then use this
 one wherever it names a HyperFrames command or file.
 
-Use it for standalone videos. Keep alpha overlays for EDL assembly on HyperFrames: raea 0.1.0-canary.2 renders
-a transparent background as opaque black. Measurements, limits and the benchmark are in the toolkit's
-`docs/RAEA.md`.
+Use it for standalone videos and for alpha overlays (`--alpha` renders ProRes 4444 with an alpha channel).
+Measurements, limits and the checks for a new raea release are in the toolkit's `docs/RAEA.md`.
 
 ## Set up
 
@@ -52,6 +51,11 @@ writes the film's words, each scene's words, and `scenes.json` (scene windows in
 times, voice placements, captions when the input has them). It also copies the voice files into `media/voice/`.
 Re-run it whenever the narration changes. Cues follow words, so nothing has to be retimed by hand.
 
+The starter groups captions from the words itself (up to three words). To show the same groups a HyperFrames
+captions track would, run `media-captions --words words.json --scenes scenes.json --into-scenes scenes.json` (add
+`--srt captions.srt` for a subtitle file): the starter's `Captions` uses the `captions` in `scenes.json` when they are
+there. `media-raea-timing` rewrites `scenes.json`, so run `media-captions` again after it.
+
 ## Authoring rules the pilot learned
 
 These are gotchas from porting a finished HyperFrames short. Most come from browser CSS habits:
@@ -64,7 +68,8 @@ These are gotchas from porting a finished HyperFrames short. Most come from brow
   children flow inline: use `<div>` for laid-out parts.
 - **Borders:** `borderStyle` on its own draws every side. Use shorthands (`borderTop: "1px solid ..."`).
 - **Box sizing defaults to `content-box`.** Set `boxSizing: "border-box"` on bordered cells in grids.
-- **Fonts:** a family that isn't installed silently falls back to a serif, and Google Fonts aren't fetched.
+- **Fonts:** a family that isn't installed is drawn in Times with a `font-missing` warning, and Google Fonts
+  aren't fetched.
   Put the brand's TTF/OTF files in `media/fonts/` and declare them in the starter's `FACES`. Set `fontFamily` on
   every text style. `fontVariantNumeric` works for lining figures.
 - `textTransform` isn't needed: upper-case labels in code.
@@ -74,16 +79,20 @@ These are gotchas from porting a finished HyperFrames short. Most come from brow
 ## Render, look, check
 
 ```bash
-raea render edit.tsx --lite --words words.json --at 45,150,300 -o stills/              # stills, one batch
+raea check edit.tsx --quick                                                             # text clipped or cramped, ~3 s
+raea render edit.tsx --lite --words words.json --at 45,150,300 -o stills/              # stills by frame number
 raea render edit.tsx --lite --composition point --words words-point.json --at 0,90 -o stills/point/
 raea render edit.tsx --lite --words words.json --manifest render.json -o draft.mp4      # timed draft
 raea render edit.tsx --words words.json --quality master --manifest render.json -o master.mp4
 raea check master.mp4 --manifest render.json --words words.json [--platform shorts] -o check.json
 ```
 
-- Always pass `--lite` for stills and drafts. Without it, raea first steps through the whole timeline: about
-  16 s before a single still of an 80 s film, against about 4 s with it. On the pilot film the two modes'
-  output was frame-identical, but render the master without `--lite`.
+`media-render "$SLOT" --at 1.5,5,10` and `media-render "$SLOT" --quality draft|master [--alpha]` run the same
+renders with times in seconds, and write a render record (`<out>.json`) that `media-run-profile` reads. Use them
+unless you need a raea flag they don't pass.
+
+- Run `raea check edit.tsx --quick` after every edit of the composition, before taking stills.
+- Pass `--lite` for stills and drafts and render the master without it.
 - Stills replace `hyperframes snapshot`. Compare them with the storyboard sheet as the parent skill describes.
 - `raea check` replaces `hyperframes check`. Fix clipped text, contrast and freezes. Its loudness P1 is expected
   before finishing (media-tooling masters loudness). Judge its cue and safe-area findings against the brief:

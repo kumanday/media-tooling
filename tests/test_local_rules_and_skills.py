@@ -139,7 +139,9 @@ class PrivateSkillTests(unittest.TestCase):
             (cfg / "skills" / "blog-explainer" / "SKILL.md").write_text("---\nname: blog-explainer\n---\n")
             out = io.StringIO()
             with mock.patch.dict(os.environ, {"MEDIA_TOOLING_CONFIG_DIR": str(cfg)}), redirect_stdout(out):
-                code = main(["--agents-dir", str(root / "agents"), "--no-claude"])
+                # --no-antigravity: without it main() links into the real ~/.gemini skill folders of whoever runs the
+                # suite, pointing them at this temporary store
+                code = main(["--agents-dir", str(root / "agents"), "--no-claude", "--no-antigravity"])
             self.assertEqual(code, 0)
             self.assertIn("Private skills:", out.getvalue())
             self.assertTrue((root / "agents" / "blog-explainer").is_symlink())

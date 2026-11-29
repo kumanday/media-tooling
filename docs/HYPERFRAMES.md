@@ -345,5 +345,10 @@ source until the project's cleanup policy permits removal.
 
 ## Cloud rendering
 
+`media-render <slot>` renders a composition locally with the project's pinned CLI and records the render;
+`media-render <slot> --at 5,40` takes stills. The storyboard process scripts HyperFrames' skills no longer ship
+(duration sync, captions track, index assembly, transitions) are in this toolkit: see
+[HYPERFRAMES-SCRIPTS.md](HYPERFRAMES-SCRIPTS.md).
+
 Long compositions can render on Google Cloud Run in parallel chunks with `media-cloud-render render <slot>`; a render
 profile decides which GCP project pays. See [`CLOUD-RENDER.md`](./CLOUD-RENDER.md).

@@ -73,7 +73,13 @@ function TitleScene({ scene }: SceneProps) {
 /** scene id -> body; scenes not listed use TitleScene */
 const BODIES: Record<string, (p: SceneProps) => JSX.Element> = {};
 
-// ---- captions: groups of up to 3 words, broken at punctuation and at pauses over 8 frames ----
+// ---- captions ----
+// `media-captions --into-scenes scenes.json` writes caption groups into scenes.json (the same groups a HyperFrames
+// captions track would show); they are used when present. Otherwise the words are grouped here: up to 3 words,
+// broken at punctuation and at pauses over 8 frames.
+type Cap = { text: string; from: number; until: number };
+const GIVEN = (timing as { captions?: { text: string; start: number; end: number }[] }).captions ?? [];
+
 function groups(words: TimelineWord[]): TimelineWord[][] {
   const out: TimelineWord[][] = [];
   for (const w of words) {
@@ -85,23 +91,28 @@ function groups(words: TimelineWord[]): TimelineWord[][] {
   return out;
 }
 
+function captions(words: TimelineWord[]): Cap[] {
+  if (GIVEN.length) return GIVEN.map((c) => ({ text: c.text, from: f(c.start), until: Math.max(f(c.start) + 1, f(c.end)) }));
+  const gs = groups(words);
+  return gs.map((g, i) => {
+    const hold = g[g.length - 1].to + 8;
+    return { text: g.map((w) => w.text).join(" "), from: g[0].from, until: i + 1 < gs.length ? Math.min(gs[i + 1][0].from, hold) : hold };
+  });
+}
+
 function Captions() {
-  const gs = groups(useWords());
+  const caps = captions(useWords());
   return (
     <>
-      {gs.map((g, i) => {
-        const from = g[0].from;
-        const until = i + 1 < gs.length ? Math.min(gs[i + 1][0].from, g[g.length - 1].to + 8) : g[g.length - 1].to + 8;
-        return (
-          <Sequence key={i} from={from} durationInFrames={Math.max(1, until - from)} name={`cap-${i}`}>
-            <Animate enter={rise({ distance: 6, frames: 4, fade: 4 })} style={{ position: "absolute", left: 0, right: 0, top: 1380, display: "flex", flexDirection: "column", alignItems: "center" }}>
-              <div style={{ maxWidth: 860, padding: "14px 30px 16px", backgroundColor: "rgba(242,239,233,0.94)", border: `1px solid ${C.line}`, fontFamily: TEXT, fontWeight: 600, fontSize: 60, lineHeight: 1.2, color: C.ink, textAlign: "center" }}>
-                {g.map((w) => w.text).join(" ")}
-              </div>
-            </Animate>
-          </Sequence>
-        );
-      })}
+      {caps.map((c, i) => (
+        <Sequence key={i} from={c.from} durationInFrames={Math.max(1, c.until - c.from)} name={`cap-${i}`}>
+          <Animate enter={rise({ distance: 6, frames: 4, fade: 4 })} style={{ position: "absolute", left: 0, right: 0, top: 1380, display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div style={{ maxWidth: 860, padding: "14px 30px 16px", backgroundColor: "rgba(242,239,233,0.94)", border: `1px solid ${C.line}`, fontFamily: TEXT, fontWeight: 600, fontSize: 60, lineHeight: 1.2, color: C.ink, textAlign: "center" }}>
+              {c.text}
+            </div>
+          </Animate>
+        </Sequence>
+      ))}
     </>
   );
 }

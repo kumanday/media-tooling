@@ -209,6 +209,7 @@ class ClipEndTests(unittest.TestCase):
             length = audio_duration(clip)
             state, frag = clip_end(clip)
             self.assertEqual(state, "fragment")
+            assert frag is not None
             self.assertTrue(1.3 < frag[0] < 1.5, frag)
             self.assertEqual(clean_end(clip)[0], "fragment")
             self.assertEqual(clip_end(clip)[0], "clean")
