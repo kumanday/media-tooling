@@ -69,6 +69,7 @@ an agent can follow it: give your agent its URL. More prompts are in [docs/WORKF
 | | `media-render` | Renders a HyperFrames or raea project, locally or on Cloud Run, and records the render |
 | | `media-cloud-render` | Renders a HyperFrames project on Google Cloud Run |
 | | `media-captions` | Caption groups, SRT and WebVTT from narration word timings |
+| | `media-deadair` | Stretches of a clip or stills where the picture does not change, with how little it changed |
 | | `media-hyperframes-scripts` | HyperFrames process scripts: duration sync, captions, index assembly, transitions |
 | | `media-raea-timing` | Narration timing for raea compositions (pilot) |
 | | `media-run-profile` | Where a video run's tokens, time and money went |

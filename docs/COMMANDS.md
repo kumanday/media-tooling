@@ -115,6 +115,11 @@ group source cues into larger translation windows, then re-segment the translate
   or the `captions` of a raea `scenes.json`. Words come from a `media-tts-frames` `audio_meta.json` or a film-clock
   `words.json`; frame starts come from a storyboard's durations, a `scenes.json`, or the clips laid end to end. It
   produces the same groups as HyperFrames' caption builder and refuses a voiced frame that has no start time.
+- `media-deadair`
+  Finds dead air in a clip or a folder of stills: stretches of three seconds or more where the picture does not change
+  by more than 0.2%, with the largest change inside each one. A clip is measured with ffmpeg `freezedetect`, so a check
+  on one scene and a gate on the whole film agree. `--crop-top` drops a caption band, `--exclude X,Y,W,H` blacks out a
+  box, `--skip A-B` names seconds where another clip will be playing. Exit code 1 when it finds any.
 - `media-hyperframes-scripts`
   Finds and runs the HyperFrames process scripts kept in this toolkit: duration sync, the captions track, index
   assembly, transition injection, and motion, contrast and music-bed audits

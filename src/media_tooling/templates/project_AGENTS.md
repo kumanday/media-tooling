@@ -28,6 +28,7 @@ Use installed toolkit commands from this project directory:
 - render a motion-graphics project (HyperFrames `index.html` or raea `edit.tsx`), take stills with `--at`, and record the render: `media-render` (`--backend hyperframes-cloud` for Cloud Run)
 - cloud rendering of a HyperFrames project on Google Cloud Run, billed to the GCP project its render profile names: `media-cloud-render` (`which` shows the profile and account before anything runs)
 - caption groups, SRT or WebVTT from narration word timings: `media-captions`
+- dead air (narration over a picture that does not change) in a clip or a folder of stills: `media-deadair`
 - HyperFrames storyboard process scripts (duration sync, captions track, index assembly, transitions): `media-hyperframes-scripts`
 - where a run's tokens, time and money went: `media-run-profile`
 
